@@ -1,0 +1,50 @@
+
+# VISION AI
+
+Inteligencia artificial conversacional con visión.
+
+## Tecnologías
+
+- Node.js
+- Express
+- OpenAI API
+- HTML
+- CSS
+- JavaScript
+
+## Instalación
+
+Ejecutar:
+
+npm install
+
+## Iniciar
+
+npm start
+
+## Variables de entorno
+
+OPENAI_API_KEY
+
+OPENAI_MODEL
+
+## Render
+
+Build Command:
+
+npm install
+
+Start Command:
+
+npm start
+
+Configurar OPENAI_API_KEY en Environment.
+
+## Funciones
+
+- Chat con inteligencia artificial.
+- Análisis de fotografías.
+- Acceso opcional a la cámara.
+- Capturas periódicas.
+- Historial de conversación.
+- Diseño adaptable a móviles y PC.
