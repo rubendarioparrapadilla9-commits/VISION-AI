@@ -1,0 +1,763 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>VISION AI</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #080d19;
+  --panel: #101a2b;
+  --line: #22324b;
+  --blue: #58a6ff;
+  --cyan: #5ce1e6;
+  --muted: #91a2ba;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(
+    ellipse at 50% -20%,
+    #19365b 0%,
+    var(--bg) 55%
+  );
+  font-family: Arial, sans-serif;
+  color: #eef5ff;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 900px;
+  margin: auto;
+  padding: 18px 14px 28px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 2px 16px;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#1c6ed0,#45d6dc);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  box-shadow: 0 0 24px #278cce66;
+}
+
+h1 {
+  font-size: 19px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.status {
+  font-size: 11px;
+  color: #91e6c3;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(130deg,#10233b,#101827);
+}
+
+.orb {
+  width: 76px;
+  height: 76px;
+  flex: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #b8ffff,
+    #43c4e9 22%,
+    #1762b5 58%,
+    #0b1934 75%
+  );
+  box-shadow: 0 0 28px #3cb9ed66;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.hero h2 {
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.hero p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.camera-panel {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px;
+  background: #0d1625;
+  display: none;
+}
+
+.camera-panel.visible {
+  display: block;
+}
+
+.camera-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+video {
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #03070d;
+  transform: scaleX(-1);
+}
+
+.preview-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+.messages {
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 1px;
+}
+
+.msg {
+  max-width: 88%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistant {
+  align-self: flex-start;
+  background: #14243a;
+  border: 1px solid #243b59;
+  border-bottom-left-radius: 5px;
+}
+
+.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg,#155aa0,#174c82);
+  border-bottom-right-radius: 5px;
+}
+
+.msg small {
+  display: block;
+  color: #a8bdd7;
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+
+.controls {
+  border: 1px solid var(--line);
+  background: #0e1726;
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 54px;
+  max-height: 150px;
+  border: 1px solid #2a3c57;
+  border-radius: 12px;
+  background: #09111e;
+  color: white;
+  padding: 12px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 1px solid #304764;
+  background: #172840;
+  color: #eaf4ff;
+  border-radius: 11px;
+  padding: 10px 13px;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: linear-gradient(120deg,#1674c9,#168caa);
+  border: 0;
+}
+
+button.stop {
+  background: #51232c;
+  border-color: #8b3948;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.send-row {
+  display: flex;
+  gap: 8px;
+}
+
+.send-row textarea {
+  flex: 1;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+#fileInput {
+  display: none;
+}
+
+.error {
+  color: #ff9eaa;
+}
+
+@media(max-width:520px) {
+  .app {
+    padding: 12px 10px 20px;
+  }
+
+  .hero {
+    padding: 12px;
+  }
+
+  .orb {
+    width: 60px;
+    height: 60px;
+  }
+
+  .msg {
+    max-width: 94%;
+  }
+
+  button {
+    padding: 10px 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">◉</div>
+    <div>
+      <h1>VISION AI</h1>
+      <div class="sub">INTELIGENCIA CON VISIÓN</div>
+    </div>
+  </div>
+
+  <div class="status" id="statusText">
+    Conectando...
+  </div>
+</header>
+
+<section class="hero">
+  <div class="orb"></div>
+  <div>
+    <h2>Hola, soy VISION AI</h2>
+    <p>
+      Puedo conversar contigo y analizar las imágenes
+      que decidas compartir.
+    </p>
+  </div>
+</section>
+
+<section class="camera-panel" id="cameraPanel">
+  <div class="camera-top">
+    <strong>Vista de cámara</strong>
+    <span id="cameraState">Cámara activa</span>
+  </div>
+
+  <video id="video" autoplay playsinline muted></video>
+
+  <div class="preview-note">
+    La cámara se procesa en tu dispositivo.
+    Solo se envían capturas cuando utilizas las funciones
+    de análisis u observación.
+  </div>
+</section>
+
+<main class="messages" id="messages">
+  <div class="msg assistant">
+    <small>VISION AI</small>
+    ¡Estoy lista! Puedes escribirme, tomar una foto
+    o activar la cámara para analizar lo que ve.
+  </div>
+</main>
+
+<section class="controls">
+
+  <div class="send-row">
+    <textarea
+      id="message"
+      rows="2"
+      placeholder="Escribe tu pregunta..."
+    ></textarea>
+
+    <button class="primary" id="sendBtn">
+      Enviar
+    </button>
+  </div>
+
+  <div class="actions">
+    <button id="cameraBtn">
+      ◉ Activar cámara
+    </button>
+
+    <button id="captureBtn" disabled>
+      Analizar captura
+    </button>
+
+    <button id="observeBtn" disabled>
+      Iniciar observación
+    </button>
+
+    <button id="photoBtn">
+      Subir foto
+    </button>
+
+    <button id="clearBtn">
+      Nueva conversación
+    </button>
+  </div>
+
+  <input
+    id="fileInput"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+  >
+
+  <div class="hint">
+    La cámara requiere permiso del navegador.
+    La observación envía una captura cada 10 segundos.
+    Evita compartir información privada.
+  </div>
+
+</section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const messagesEl = $("messages");
+
+let history = [];
+let stream = null;
+let observeTimer = null;
+let busy = false;
+
+function addMessage(role, text, extraClass = "") {
+  const div = document.createElement("div");
+
+  div.className = `msg ${role} ${extraClass}`;
+
+  const label = document.createElement("small");
+  label.textContent = role === "user" ? "TÚ" : "VISION AI";
+
+  const body = document.createElement("span");
+  body.textContent = text;
+
+  div.append(label, body);
+
+  messagesEl.appendChild(div);
+
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+
+  return div;
+}
+
+function setBusy(value) {
+  busy = value;
+
+  $("sendBtn").disabled = value;
+
+  $("captureBtn").disabled = value || !stream;
+}
+
+async function checkHealth() {
+  try {
+    const r = await fetch("/api/health");
+    const data = await r.json();
+
+    $("statusText").textContent =
+      data.apiConfigured
+        ? "En línea"
+        : "Falta configurar API";
+
+  } catch {
+    $("statusText").textContent = "Sin conexión";
+  }
+}
+
+function getFrame() {
+  if (!stream || !$("video").videoWidth) {
+    return null;
+  }
+
+  const video = $("video");
+  const canvas = document.createElement("canvas");
+
+  const scale = Math.min(
+    1,
+    960 / video.videoWidth
+  );
+
+  canvas.width = Math.round(video.videoWidth * scale);
+  canvas.height = Math.round(video.videoHeight * scale);
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.translate(canvas.width, 0);
+  ctx.scale(-1, 1);
+
+  ctx.drawImage(
+    video,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  return canvas.toDataURL("image/jpeg", 0.78);
+}
+
+async function askAI(message, image = null) {
+  if (busy) return;
+
+  if (!message.trim() && !image) return;
+
+  const visibleText = message.trim() ||
+    "Analiza esta imagen y dime qué observas.";
+
+  addMessage(
+    "user",
+    image
+      ? `${visibleText}\n[Imagen enviada]`
+      : visibleText
+  );
+
+  const pending = addMessage(
+    "assistant",
+    "Estoy pensando..."
+  );
+
+  setBusy(true);
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: visibleText,
+        image,
+        history
+      })
+    });
+
+    const data = await response.json();
+
+    pending.remove();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || "Error al consultar la IA."
+      );
+    }
+
+    addMessage("assistant", data.reply);
+
+    history.push({
+      role: "user",
+      content: visibleText
+    });
+
+    history.push({
+      role: "assistant",
+      content: data.reply
+    });
+
+    history = history.slice(-10);
+
+  } catch (error) {
+    pending.remove();
+
+    addMessage(
+      "assistant",
+      error.message,
+      "error"
+    );
+
+  } finally {
+    setBusy(false);
+  }
+}
+
+$("sendBtn").addEventListener("click", () => {
+  const text = $("message").value;
+
+  if (!text.trim()) return;
+
+  $("message").value = "";
+
+  askAI(text);
+});
+
+$("message").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    $("sendBtn").click();
+  }
+});
+
+$("cameraBtn").addEventListener("click", async () => {
+  if (stream) {
+    stopCamera();
+    return;
+  }
+
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: "environment"
+      },
+      audio: false
+    });
+
+    $("video").srcObject = stream;
+
+    $("cameraPanel").classList.add("visible");
+
+    $("cameraBtn").textContent = "Desactivar cámara";
+
+    $("captureBtn").disabled = false;
+    $("observeBtn").disabled = false;
+
+    $("cameraState").textContent = "Cámara activa";
+
+  } catch {
+    addMessage(
+      "assistant",
+      "No pude acceder a la cámara. Comprueba los permisos y que la página utilice HTTPS.",
+      "error"
+    );
+  }
+});
+
+function stopCamera() {
+  stopObserving();
+
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+  }
+
+  stream = null;
+
+  $("video").srcObject = null;
+
+  $("cameraPanel").classList.remove("visible");
+
+  $("cameraBtn").textContent = "◉ Activar cámara";
+
+  $("captureBtn").disabled = true;
+  $("observeBtn").disabled = true;
+
+  $("cameraState").textContent = "Cámara apagada";
+}
+
+$("captureBtn").addEventListener("click", () => {
+  const frame = getFrame();
+
+  if (frame) {
+    askAI(
+      "Analiza lo que aparece en esta captura. Describe lo relevante.",
+      frame
+    );
+  }
+});
+
+$("observeBtn").addEventListener("click", () => {
+  if (observeTimer) {
+    stopObserving();
+    return;
+  }
+
+  $("observeBtn").textContent = "Detener observación";
+  $("observeBtn").classList.add("stop");
+
+  $("cameraState").textContent = "Observación activada";
+
+  addMessage(
+    "assistant",
+    "Observación activada. Enviaré una captura cada 10 segundos. Puedes detenerla cuando quieras."
+  );
+
+  const observe = () => {
+    if (busy || !stream) return;
+
+    const frame = getFrame();
+
+    if (frame) {
+      askAI(
+        "Observa esta nueva captura y menciona los detalles relevantes.",
+        frame
+      );
+    }
+  };
+
+  observe();
+
+  observeTimer = setInterval(observe, 10000);
+});
+
+function stopObserving() {
+  if (observeTimer) {
+    clearInterval(observeTimer);
+  }
+
+  observeTimer = null;
+
+  $("observeBtn").textContent = "Iniciar observación";
+
+  $("observeBtn").classList.remove("stop");
+
+  if (stream) {
+    $("cameraState").textContent = "Cámara activa";
+  }
+}
+
+$("photoBtn").addEventListener("click", () => {
+  $("fileInput").click();
+});
+
+$("fileInput").addEventListener("change", e => {
+  const file = e.target.files?.[0];
+
+  if (!file) return;
+
+  if (
+    !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+    file.size > 4000000
+  ) {
+    addMessage(
+      "assistant",
+      "Elige una imagen JPG, PNG o WEBP de menos de 4 MB.",
+      "error"
+    );
+
+    e.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    askAI(
+      "Analiza esta imagen y responde a lo que puedas observar.",
+      reader.result
+    );
+  };
+
+  reader.readAsDataURL(file);
+
+  e.target.value = "";
+});
+
+$("clearBtn").addEventListener("click", () => {
+  stopObserving();
+
+  history = [];
+
+  messagesEl.replaceChildren();
+
+  addMessage(
+    "assistant",
+    "Conversación nueva. ¿Qué quieres explorar?"
+  );
+});
+
+window.addEventListener("pagehide", stopCamera);
+
+checkHealth();
+</script>
+
+</body>
+  </html>
+  
