@@ -1,0 +1,19 @@
+
+{
+  "name": "vision-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VISION AI - Inteligencia artificial con visión",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "openai": "^6.0.0"
+  }
+}
